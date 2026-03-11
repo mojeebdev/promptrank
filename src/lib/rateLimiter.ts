@@ -1,4 +1,6 @@
-import { kv } from "@vercel/kv";
+import { Redis } from "@upstash/redis";
+
+const kv = Redis.fromEnv();
 
 const WINDOW_HOURS = 3;
 const WINDOW_SECONDS = WINDOW_HOURS * 60 * 60;
@@ -17,24 +19,17 @@ export async function checkRateLimit(ip: string): Promise<RateLimitResult> {
     const existing = await kv.get<number>(key);
 
     if (existing !== null) {
-      
       const ttl = await kv.ttl(key);
       const remainingSeconds = ttl > 0 ? ttl : 0;
       const resetAt = new Date(Date.now() + remainingSeconds * 1000);
 
-      return {
-        allowed: false,
-        remainingSeconds,
-        resetAt,
-      };
+      return { allowed: false, remainingSeconds, resetAt };
     }
 
-    
     await kv.set(key, Date.now(), { ex: WINDOW_SECONDS });
 
     return { allowed: true };
   } catch (error) {
-    
     console.error("[RateLimiter] KV error:", error);
     return { allowed: true };
   }
@@ -43,9 +38,5 @@ export async function checkRateLimit(ip: string): Promise<RateLimitResult> {
 export function formatRemainingTime(seconds: number): string {
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
-
-  if (hours > 0) {
-    return `${hours}h ${minutes}m`;
-  }
-  return `${minutes}m`;
+  return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
 }
