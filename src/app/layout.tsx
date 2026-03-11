@@ -1,15 +1,16 @@
-﻿import type { Metadata } from "next";
+﻿iimport type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "VibeCheck Auditor | Blindspot Lab",
-  description:
-    "Submit your builder statement. Get graded by Gemini. Senior, Mid, or Junior — the machine decides.",
-  openGraph: {
-    title: "VibeCheck Auditor | Blindspot Lab",
-    description: "Where the Next Unicorn Gets Discovered. Get your vibe checked.",
-    url: "https://vibe.blindspotlab.xyz",
-    siteName: "VibeCheck by Blindspot Lab",
-    type: "website",
+  description: "Submit your builder statement. Get graded by Gemini 2.5 Flash-Lite.",
+  metadataBase: new URL("https://vibe.blindspotlab.xyz"),
+  icons: {
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/android-chrome-192x192.png",
+    shortcut: "/favicon.ico",
   },
   twitter: {
     card: "summary_large_image",

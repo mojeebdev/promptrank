@@ -617,6 +617,11 @@ export default function Home() {
         <div className="container">
           {/* Header */}
           <header className="header">
+          <img 
+            src="/logo.png" 
+            alt="Blindspot Lab" 
+            style={{ height: "40px", width: "auto", marginBottom: "8px" }} 
+           />
             <div className="logo-tag">◆ Blindspot Lab ◆</div>
             <h1 className="title">VibeCheck</h1>
             <p className="subtitle">
