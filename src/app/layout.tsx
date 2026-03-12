@@ -18,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body style={{ margin: 0, background: "#050505" }}>{children}</body>
+      <script defer src="https://cloud.umami.is/script.js" data-website-id="fcb5eb59-507c-4794-83a2-c633016be741"></script>
     </html>
   );
 }
