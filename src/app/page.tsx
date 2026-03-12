@@ -21,6 +21,7 @@ const PLACEHOLDER_PROMPT =
 
 export default function Home() {
   const [prompt, setPrompt] = useState("");
+  const [name, setName] = useState("");
   const [uiState, setUiState] = useState<UIState>("idle");
   const [auditData, setAuditData] = useState<CertificateData | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
@@ -35,6 +36,7 @@ export default function Home() {
 
   const handleAudit = useCallback(async () => {
     if (!prompt.trim() || prompt.length < 10) return;
+    if (name.trim().length < 2) return;
     setUiState("loading");
     setErrorMsg("");
 
@@ -65,6 +67,7 @@ export default function Home() {
         critique: data.critique!,
         hash: data.hash!,
         auditedAt: data.auditedAt!,
+        name: name.trim(),
       });
       setUiState("success");
       setShowModal(true);
@@ -80,7 +83,7 @@ export default function Home() {
       setErrorMsg("System Disruption. The machine is not responding.");
       setUiState("error");
     }
-  }, [prompt]);
+  }, [prompt, name]);
 
   const handleDownload = useCallback(async () => {
     if (isDownloading) return;
@@ -131,6 +134,7 @@ export default function Home() {
     setShowModal(false);
     setErrorMsg("");
     setPrompt("");
+    setName("");
   };
 
   return (
@@ -290,7 +294,30 @@ export default function Home() {
           letter-spacing: 4px;
           color: var(--purple-light);
           text-transform: uppercase;
-          margin-bottom: 16px;
+          margin-bottom: 12px;
+        }
+
+        .name-input {
+          width: 100%;
+          background: transparent;
+          border: none;
+          border-bottom: 1px solid var(--border);
+          outline: none;
+          color: var(--text);
+          font-family: 'Space Mono', monospace;
+          font-size: 14px;
+          padding: 8px 0;
+          margin-bottom: 28px;
+          caret-color: var(--purple-light);
+          transition: border-color 0.3s;
+        }
+
+        .name-input:focus {
+          border-bottom-color: var(--purple-light);
+        }
+
+        .name-input::placeholder {
+          color: rgba(255,255,255,0.18);
         }
 
         .prompt-input {
@@ -623,6 +650,16 @@ export default function Home() {
           </header>
 
           <div className="audit-card">
+            <div className="card-label">// Your name</div>
+            <input
+              className="name-input"
+              placeholder="e.g. Mojeeb Titilayo"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              disabled={uiState === "loading"}
+              maxLength={60}
+            />
+
             <div className="card-label">// Your prompt</div>
             <textarea
               className="prompt-input"
@@ -637,7 +674,7 @@ export default function Home() {
             <button
               className="audit-btn"
               onClick={handleAudit}
-              disabled={uiState === "loading" || prompt.trim().length < 10}
+              disabled={uiState === "loading" || prompt.trim().length < 10 || name.trim().length < 2}
             >
               {uiState === "loading" ? (
                 <>
@@ -709,6 +746,11 @@ export default function Home() {
                 <div className="critique-box">"{auditData.critique}"</div>
 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span className="result-label">Certified to</span>
+                  <span className="result-value">{auditData.name}</span>
+                </div>
+
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span className="result-label">Audit ID</span>
                   <span className="result-value">#{auditData.hash.toUpperCase()}</span>
                 </div>
@@ -738,7 +780,7 @@ export default function Home() {
           </div>
         )}
 
-        {/* Off-screen certificate — direct import + mounted guard fixes forwardRef */}
+        {/* Off-screen certificate */}
         {mounted && auditData && (
           <div
             style={{

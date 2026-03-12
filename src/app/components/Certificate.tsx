@@ -8,6 +8,7 @@ export interface CertificateData {
   critique: string;
   hash: string;
   auditedAt: string;
+  name: string;
 }
 
 interface SignatureProps {
@@ -91,7 +92,7 @@ interface CertificateProps {
 }
 
 const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref) => {
-  const { score, rank, critique, hash, auditedAt } = data;
+  const { score, rank, critique, hash, auditedAt, name } = data;
   const config = RANK_CONFIG[rank];
   const date = new Date(auditedAt).toLocaleDateString("en-US", {
     year: "numeric",
@@ -174,7 +175,7 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: "36px",
+        gap: "28px",
         width: "100%",
         zIndex: 1,
       }}>
@@ -191,9 +192,32 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
         {/* Divider */}
         <div style={{ width: "300px", height: "1px", background: `linear-gradient(90deg, transparent, ${config.color}, transparent)` }} />
 
+        {/* Certified name */}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+          <div style={{
+            fontSize: "11px",
+            letterSpacing: "4px",
+            color: "rgba(255,255,255,0.35)",
+            textTransform: "uppercase",
+          }}>
+            This certifies that
+          </div>
+          <div style={{
+            fontSize: "30px",
+            fontWeight: "bold",
+            color: "#ffffff",
+            letterSpacing: "4px",
+            textTransform: "uppercase",
+            textAlign: "center",
+            textShadow: `0 0 24px ${config.glow}`,
+          }}>
+            {name}
+          </div>
+        </div>
+
         {/* Score ring */}
         <div style={{
-          width: "180px", height: "180px",
+          width: "160px", height: "160px",
           borderRadius: "50%",
           border: `3px solid ${config.color}`,
           boxShadow: `0 0 40px ${config.glow}, inset 0 0 40px rgba(123,44,191,0.1)`,
@@ -202,7 +226,7 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
           background: "rgba(5,5,5,0.9)",
         }}>
           <div style={{
-            fontSize: "72px", fontWeight: "bold",
+            fontSize: "64px", fontWeight: "bold",
             color: config.color, lineHeight: 1,
             fontFamily: "'Courier New', monospace",
             textShadow: `0 0 20px ${config.glow}`,
@@ -217,7 +241,7 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
         {/* Rank */}
         <div style={{ textAlign: "center" }}>
           <div style={{
-            fontSize: "32px", letterSpacing: "6px",
+            fontSize: "28px", letterSpacing: "6px",
             color: "#ffffff", textTransform: "uppercase",
             fontWeight: "bold", textShadow: `0 0 20px ${config.glow}`,
           }}>
@@ -231,11 +255,11 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
         {/* Critique */}
         <div style={{
           maxWidth: "720px", textAlign: "center",
-          fontSize: "15px", lineHeight: "1.8",
+          fontSize: "13px", lineHeight: "1.8",
           color: "rgba(255,255,255,0.55)", fontStyle: "italic",
           borderLeft: `2px solid ${config.accent}`,
           borderRight: `2px solid ${config.accent}`,
-          padding: "16px 32px",
+          padding: "14px 32px",
         }}>
           "{critique}"
         </div>
@@ -265,7 +289,7 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
         fontSize: "9px", letterSpacing: "2px",
         color: "rgba(255,255,255,0.2)", textTransform: "uppercase",
       }}>
-        <span style={{ color: "#4285F4", fontSize: "11px" }}>✦</span>
+        <span style={{ color: "#4285F4", fontSize: "14px" }}>✦</span>
         Built with Gemini
       </div>
 
