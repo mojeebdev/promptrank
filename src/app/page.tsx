@@ -1,12 +1,8 @@
 ﻿"use client";
 
-import { useState, useRef, useCallback } from "react";
-import dynamic from "next/dynamic";
+import { useState, useRef, useCallback, useEffect } from "react";
+import Certificate from "./components/Certificate";
 import type { CertificateData } from "./components/Certificate";
-
-const Certificate = dynamic(() => import("./components/Certificate"), {
-  ssr: false,
-});
 
 type UIState = "idle" | "loading" | "success" | "error" | "ratelimit";
 
@@ -30,7 +26,12 @@ export default function Home() {
   const [errorMsg, setErrorMsg] = useState("");
   const [showModal, setShowModal] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const certRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleAudit = useCallback(async () => {
     if (!prompt.trim() || prompt.length < 10) return;
@@ -78,12 +79,13 @@ export default function Home() {
     setIsDownloading(true);
 
     try {
-      // Wait for dynamic component + fonts to render
-      await new Promise((resolve) => setTimeout(resolve, 800));
+      
+      await new Promise((resolve) => setTimeout(resolve, 1200));
 
       const node = certRef.current;
       if (!node) {
         console.error("Certificate ref not found");
+        setIsDownloading(false);
         return;
       }
 
@@ -729,8 +731,8 @@ export default function Home() {
           </div>
         )}
 
-        
-        {auditData && (
+        {/* Off-screen certificate — direct import + mounted guard fixes forwardRef */}
+        {mounted && auditData && (
           <div
             style={{
               position: "fixed",
