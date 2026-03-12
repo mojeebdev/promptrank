@@ -68,6 +68,14 @@ export default function Home() {
       });
       setUiState("success");
       setShowModal(true);
+
+      if (typeof window !== "undefined" && (window as any).umami) {
+        (window as any).umami.track("audit-completed", {
+          rank: data.rank,
+          score: data.score,
+        });
+      }
+
     } catch {
       setErrorMsg("System Disruption. The machine is not responding.");
       setUiState("error");
@@ -79,7 +87,6 @@ export default function Home() {
     setIsDownloading(true);
 
     try {
-      
       await new Promise((resolve) => setTimeout(resolve, 1200));
 
       const node = certRef.current;
