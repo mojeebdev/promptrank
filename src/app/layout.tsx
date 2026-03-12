@@ -17,14 +17,7 @@ export const metadata: Metadata = {
     description: "Submit your builder statement. Get graded by Gemini. Walk away with a certificate or a reality check.",
     url: "https://vibe.blindspotlab.xyz",
     siteName: "VibeCheck by Blindspot Lab",
-    images: [
-      {
-        url: "/og-vibecheck.png",
-        width: 1200,
-        height: 630,
-        alt: "VibeCheck Auditor by Blindspot Lab",
-      },
-    ],
+    images: [{ url: "/og-vibecheck.png", width: 1200, height: 630, alt: "VibeCheck Auditor by Blindspot Lab" }],
     type: "website",
   },
   twitter: {
@@ -40,6 +33,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+      </head>
       <body style={{ margin: 0, background: "#050505" }}>{children}</body>
       <script defer src="https://cloud.umami.is/script.js" data-website-id="fcb5eb59-507c-4794-83a2-c633016be741"></script>
     </html>
