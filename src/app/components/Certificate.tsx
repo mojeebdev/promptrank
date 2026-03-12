@@ -16,15 +16,15 @@ interface SignatureProps {
   alt?: string;
 }
 
-const Signature = ({ src = "/signature.png", alt = "Auditor Signature" }: SignatureProps) => {
+const Signature = ({ src = "https://vibe.blindspotlab.xyz/signature.png", alt = "Auditor Signature" }: SignatureProps) => {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
       {imgFailed ? (
         <div style={{
           fontFamily: "'Courier New', monospace",
-          fontSize: "22px",
+          fontSize: "26px",
           color: "#7B2CBF",
           opacity: 0.85,
           letterSpacing: "2px",
@@ -36,25 +36,25 @@ const Signature = ({ src = "/signature.png", alt = "Auditor Signature" }: Signat
         <img
           src={src}
           alt={alt}
+          crossOrigin="anonymous"
           onError={() => setImgFailed(true)}
           style={{
-            height: "48px",
+            height: "56px",
             width: "auto",
             objectFit: "contain",
             filter: "brightness(0) invert(1)",
             opacity: 0.9,
-            mixBlendMode: "screen",
           }}
         />
       )}
       <div style={{
-        width: "120px",
+        width: "140px",
         height: "1px",
         background: "linear-gradient(90deg, transparent, #7B2CBF, transparent)",
         opacity: 0.6,
       }} />
       <span style={{
-        fontSize: "9px",
+        fontSize: "11px",
         letterSpacing: "3px",
         color: "#9D4EDD",
         textTransform: "uppercase",
@@ -175,16 +175,16 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        gap: "28px",
+        gap: "24px",
         width: "100%",
         zIndex: 1,
       }}>
         {/* Logo */}
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
-          <div style={{ fontSize: "11px", letterSpacing: "8px", color: "#7B2CBF", textTransform: "uppercase" }}>
+          <div style={{ fontSize: "13px", letterSpacing: "8px", color: "#7B2CBF", textTransform: "uppercase" }}>
             ◆ BLINDSPOT LAB ◆
           </div>
-          <div style={{ fontSize: "13px", letterSpacing: "4px", color: "rgba(255,255,255,0.3)", textTransform: "uppercase" }}>
+          <div style={{ fontSize: "15px", letterSpacing: "4px", color: "rgba(255,255,255,0.35)", textTransform: "uppercase" }}>
             Official Audit Certificate
           </div>
         </div>
@@ -193,17 +193,17 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
         <div style={{ width: "300px", height: "1px", background: `linear-gradient(90deg, transparent, ${config.color}, transparent)` }} />
 
         {/* Certified name */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
           <div style={{
-            fontSize: "11px",
+            fontSize: "13px",
             letterSpacing: "4px",
-            color: "rgba(255,255,255,0.35)",
+            color: "rgba(255,255,255,0.4)",
             textTransform: "uppercase",
           }}>
             This certifies that
           </div>
           <div style={{
-            fontSize: "30px",
+            fontSize: "36px",
             fontWeight: "bold",
             color: "#ffffff",
             letterSpacing: "4px",
@@ -233,7 +233,7 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
           }}>
             {score}
           </div>
-          <div style={{ fontSize: "10px", letterSpacing: "3px", color: "rgba(255,255,255,0.4)", marginTop: "4px" }}>
+          <div style={{ fontSize: "12px", letterSpacing: "3px", color: "rgba(255,255,255,0.5)", marginTop: "4px" }}>
             /100
           </div>
         </div>
@@ -241,13 +241,13 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
         {/* Rank */}
         <div style={{ textAlign: "center" }}>
           <div style={{
-            fontSize: "28px", letterSpacing: "6px",
+            fontSize: "32px", letterSpacing: "6px",
             color: "#ffffff", textTransform: "uppercase",
             fontWeight: "bold", textShadow: `0 0 20px ${config.glow}`,
           }}>
             {rank}
           </div>
-          <div style={{ fontSize: "11px", letterSpacing: "4px", color: config.color, marginTop: "6px" }}>
+          <div style={{ fontSize: "13px", letterSpacing: "4px", color: config.color, marginTop: "6px" }}>
             {config.label}
           </div>
         </div>
@@ -255,11 +255,11 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
         {/* Critique */}
         <div style={{
           maxWidth: "720px", textAlign: "center",
-          fontSize: "13px", lineHeight: "1.8",
-          color: "rgba(255,255,255,0.55)", fontStyle: "italic",
+          fontSize: "16px", lineHeight: "1.9",
+          color: "rgba(255,255,255,0.75)", fontStyle: "italic",
           borderLeft: `2px solid ${config.accent}`,
           borderRight: `2px solid ${config.accent}`,
-          padding: "14px 32px",
+          padding: "16px 36px",
         }}>
           "{critique}"
         </div>
@@ -273,12 +273,12 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
           justifyContent: "space-between",
           width: "100%", paddingLeft: "40px", paddingRight: "40px",
         }}>
-          <div style={{ fontSize: "10px", color: "rgba(255,255,255,0.25)", lineHeight: "1.8" }}>
+          <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.35)", lineHeight: "2" }}>
             <div>DATE: {date}</div>
             <div>AUDIT ID: #{hash.toUpperCase()}</div>
             <div>ENGINE: GEMINI</div>
           </div>
-          <Signature src="/signature.png" />
+          <Signature src="https://vibe.blindspotlab.xyz/signature.png" />
         </div>
       </div>
 
@@ -286,8 +286,8 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
       <div style={{
         position: "absolute", bottom: "46px", right: "56px",
         display: "flex", alignItems: "center", gap: "6px",
-        fontSize: "9px", letterSpacing: "2px",
-        color: "rgba(255,255,255,0.2)", textTransform: "uppercase",
+        fontSize: "11px", letterSpacing: "2px",
+        color: "rgba(255,255,255,0.25)", textTransform: "uppercase",
       }}>
         <span style={{ color: "#4285F4", fontSize: "14px" }}>✦</span>
         Built with Gemini
@@ -296,8 +296,8 @@ const Certificate = forwardRef<HTMLDivElement, CertificateProps>(({ data }, ref)
       {/* Domain */}
       <div style={{
         position: "absolute", bottom: "46px", left: "56px",
-        fontSize: "9px", letterSpacing: "3px",
-        color: "rgba(123,44,191,0.4)", textTransform: "uppercase",
+        fontSize: "11px", letterSpacing: "3px",
+        color: "rgba(123,44,191,0.5)", textTransform: "uppercase",
       }}>
         vibe.blindspotlab.xyz
       </div>

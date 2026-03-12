@@ -435,39 +435,32 @@ export default function Home() {
           display: block;
           margin-bottom: 8px;
         }
-
         .modal-overlay {
-          position: fixed;
-          inset: 0;
-          background: rgba(5, 5, 5, 0.92);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          z-index: 100;
-          padding: 20px;
-          backdrop-filter: blur(8px);
-          animation: fade-in 0.3s ease;
-        }
-
-        @keyframes fade-in {
-          from { opacity: 0; }
-          to { opacity: 1; }
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 5, 5, 0.92);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        z-index: 100;
+        padding: 16px;
+        padding-top: 24px;
+        backdrop-filter: blur(8px);
+        animation: fade-in 0.3s ease;
+        overflow-y: auto;
         }
 
         .modal {
-          background: var(--surface);
-          border: 1px solid var(--border);
-          max-width: 560px;
-          width: 100%;
-          position: relative;
-          animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        max-width: 560px;
+        width: 100%;
+        position: relative;
+        animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        margin: auto;
         }
 
-        @keyframes slide-up {
-          from { opacity: 0; transform: translateY(30px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
+      
         .modal::before {
           content: '';
           position: absolute;
