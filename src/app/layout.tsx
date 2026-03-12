@@ -12,6 +12,29 @@ export const metadata: Metadata = {
     apple: "/android-chrome-192x192.png",
     shortcut: "/favicon.ico",
   },
+  openGraph: {
+    title: "VibeCheck Auditor | Blindspot Lab",
+    description: "Submit your builder statement. Get graded by Gemini. Walk away with a certificate or a reality check.",
+    url: "https://vibe.blindspotlab.xyz",
+    siteName: "VibeCheck by Blindspot Lab",
+    images: [
+      {
+        url: "/og-vibecheck.png",
+        width: 1200,
+        height: 630,
+        alt: "VibeCheck Auditor by Blindspot Lab",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@BlindspotLab",
+    creator: "@mojeebeth",
+    title: "VibeCheck Auditor | Blindspot Lab",
+    description: "Submit your builder statement. Get graded by Gemini. Senior, Mid, or Junior — the machine decides.",
+    images: ["/og-vibecheck.png"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
