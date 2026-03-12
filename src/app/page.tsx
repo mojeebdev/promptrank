@@ -74,22 +74,34 @@ export default function Home() {
   }, [prompt]);
 
   const handleDownload = useCallback(async () => {
-    if (!certRef.current || isDownloading) return;
+    if (isDownloading) return;
     setIsDownloading(true);
 
     try {
+      // Wait for dynamic component + fonts to render
+      await new Promise((resolve) => setTimeout(resolve, 800));
+
+      const node = certRef.current;
+      if (!node) {
+        console.error("Certificate ref not found");
+        return;
+      }
+
       const { toPng } = await import("html-to-image");
-      const dataUrl = await toPng(certRef.current, {
+      const dataUrl = await toPng(node, {
         width: 1080,
         height: 1080,
         pixelRatio: 1,
         backgroundColor: "#050505",
+        skipFonts: false,
       });
 
       const link = document.createElement("a");
       link.download = `vibecheck-${auditData?.hash ?? "cert"}.png`;
       link.href = dataUrl;
+      document.body.appendChild(link);
       link.click();
+      document.body.removeChild(link);
     } catch (err) {
       console.error("Download failed:", err);
     } finally {
@@ -115,7 +127,6 @@ export default function Home() {
   return (
     <>
       <style>{`
-      
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
@@ -147,7 +158,6 @@ export default function Home() {
           position: relative;
         }
 
-        /* Animated grid background */
         .page::before {
           content: '';
           position: fixed;
@@ -201,7 +211,6 @@ export default function Home() {
           gap: 48px;
         }
 
-        /* Header */
         .header {
           text-align: center;
           display: flex;
@@ -246,7 +255,6 @@ export default function Home() {
           line-height: 1.8;
         }
 
-        /* Audit card */
         .audit-card {
           width: 100%;
           background: var(--surface);
@@ -334,9 +342,7 @@ export default function Home() {
           transition: opacity 0.3s;
         }
 
-        .audit-btn:hover:not(:disabled)::after {
-          opacity: 1;
-        }
+        .audit-btn:hover:not(:disabled)::after { opacity: 1; }
 
         .audit-btn:hover:not(:disabled) {
           background: #9D4EDD;
@@ -364,7 +370,6 @@ export default function Home() {
           100% { left: 100%; width: 0; }
         }
 
-        /* State messages */
         .state-msg {
           padding: 20px 24px;
           border: 1px solid;
@@ -395,7 +400,6 @@ export default function Home() {
           margin-bottom: 8px;
         }
 
-        /* Modal */
         .modal-overlay {
           position: fixed;
           inset: 0;
@@ -470,14 +474,6 @@ export default function Home() {
           display: flex;
           flex-direction: column;
           gap: 20px;
-        }
-
-        .result-row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          padding: 16px 0;
-          border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
         .result-label {
@@ -581,7 +577,6 @@ export default function Home() {
           color: rgba(255,255,255,0.6);
         }
 
-        /* Footer */
         .footer {
           text-align: center;
           font-size: 10px;
@@ -598,15 +593,6 @@ export default function Home() {
         }
 
         .footer a:hover { opacity: 1; }
-
-        /* Cert preview hidden container */
-        .cert-offscreen {
-          position: fixed;
-          top: -9999px;
-          left: -9999px;
-          z-index: -1;
-          pointer-events: none;
-        }
       `}</style>
 
       <div className="page">
@@ -614,13 +600,12 @@ export default function Home() {
         <div className="glow-orb glow-orb-2" />
 
         <div className="container">
-          {/* Header */}
           <header className="header">
-          <img 
-            src="/logo.png" 
-            alt="Blindspot Lab" 
-            style={{ height: "40px", width: "auto", marginBottom: "8px" }} 
-           />
+            <img
+              src="/logo.png"
+              alt="Blindspot Lab"
+              style={{ height: "40px", width: "auto", marginBottom: "8px" }}
+            />
             <div className="logo-tag">◆ Blindspot Lab ◆</div>
             <h1 className="title">VibeCheck</h1>
             <p className="subtitle">
@@ -628,7 +613,6 @@ export default function Home() {
             </p>
           </header>
 
-          {/* Audit card */}
           <div className="audit-card">
             <div className="card-label">// Your prompt</div>
             <textarea
@@ -640,9 +624,7 @@ export default function Home() {
               maxLength={10000}
             />
             <div className="char-count">{prompt.length} / 10000</div>
-
             <div className="divider" />
-
             <button
               className="audit-btn"
               onClick={handleAudit}
@@ -659,7 +641,6 @@ export default function Home() {
             </button>
           </div>
 
-          
           {(uiState === "error" || uiState === "ratelimit") && (
             <div className={`state-msg ${uiState}`}>
               <span className="state-prefix">
@@ -682,7 +663,10 @@ export default function Home() {
 
         {/* Modal */}
         {showModal && auditData && (
-          <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && setShowModal(false)}>
+          <div
+            className="modal-overlay"
+            onClick={(e) => e.target === e.currentTarget && setShowModal(false)}
+          >
             <div className="modal">
               <div className="modal-header">
                 <div>
@@ -700,17 +684,15 @@ export default function Home() {
                 <div style={{ display: "flex", alignItems: "baseline", gap: "16px" }}>
                   <span className="result-score">{auditData.score}</span>
                   <span style={{ fontSize: "13px", color: "var(--muted)" }}>/100</span>
-                  <span
-                    style={{
-                      marginLeft: "auto",
-                      fontSize: "11px",
-                      letterSpacing: "3px",
-                      padding: "6px 14px",
-                      border: "1px solid var(--purple)",
-                      color: "var(--purple-light)",
-                      textTransform: "uppercase",
-                    }}
-                  >
+                  <span style={{
+                    marginLeft: "auto",
+                    fontSize: "11px",
+                    letterSpacing: "3px",
+                    padding: "6px 14px",
+                    border: "1px solid var(--purple)",
+                    color: "var(--purple-light)",
+                    textTransform: "uppercase",
+                  }}>
                     {auditData.rank}
                   </span>
                 </div>
@@ -749,7 +731,18 @@ export default function Home() {
 
         
         {auditData && (
-          <div className="cert-offscreen">
+          <div
+            style={{
+              position: "fixed",
+              top: "-9999px",
+              left: "-9999px",
+              width: "1080px",
+              height: "1080px",
+              zIndex: -1,
+              pointerEvents: "none",
+              overflow: "hidden",
+            }}
+          >
             <Certificate ref={certRef} data={auditData} />
           </div>
         )}
