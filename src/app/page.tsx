@@ -638,9 +638,9 @@ export default function Home() {
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               disabled={uiState === "loading"}
-              maxLength={1200}
+              maxLength={10000}
             />
-            <div className="char-count">{prompt.length} / 1200</div>
+            <div className="char-count">{prompt.length} / 10000</div>
 
             <div className="divider" />
 
