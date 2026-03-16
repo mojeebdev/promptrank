@@ -78,7 +78,6 @@ export default function Home() {
           score: data.score,
         });
       }
-
     } catch {
       setErrorMsg("System Disruption. The machine is not responding.");
       setUiState("error");
@@ -109,7 +108,7 @@ export default function Home() {
       });
 
       const link = document.createElement("a");
-      link.download = `vibecheck-${auditData?.hash ?? "cert"}.png`;
+      link.download = `promptrank-${auditData?.hash ?? "cert"}.png`;
       link.href = dataUrl;
       document.body.appendChild(link);
       link.click();
@@ -123,7 +122,7 @@ export default function Home() {
 
   const shareToX = () => {
     if (!auditData) return;
-    const text = `I just ranked as a ${auditData.rank} on VibeCheck by @BlindspotLab. Verified by Gemini. Can you beat my score? vibe.blindspotlab.xyz`;
+    const text = `I just ranked as a ${auditData.rank} on PromptRank by @Arcapush. Verified by Gemini. Can you beat my score? promptrank.arcapush.com`;
     const url = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -143,14 +142,18 @@ export default function Home() {
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-          --purple: #7B2CBF;
-          --purple-light: #9D4EDD;
-          --purple-glow: rgba(123, 44, 191, 0.4);
-          --bg: #050505;
-          --surface: #0D0D0D;
-          --border: rgba(123, 44, 191, 0.2);
-          --text: #FFFFFF;
-          --muted: rgba(255,255,255,0.4);
+          --purple:        #5b2bff;
+          --purple-light:  #7c5fff;
+          --purple-dim:    #3d1eb8;
+          --purple-glow:   rgba(91, 43, 255, 0.45);
+          --bg:            #04030f;
+          --surface:       #080616;
+          --surface-2:     #0d0a20;
+          --border:        rgba(91, 43, 255, 0.22);
+          --border-bright: rgba(91, 43, 255, 0.55);
+          --text:          #FFFFFF;
+          --muted:         rgba(255,255,255,0.38);
+          --accent-hi:     #b39dff;
         }
 
         html, body {
@@ -161,28 +164,44 @@ export default function Home() {
           overflow-x: hidden;
         }
 
+        /* ─── GRID BACKGROUND ─────────────────────────────── */
         .page {
           min-height: 100vh;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          padding: 40px 20px;
+          padding: 60px 20px;
           position: relative;
         }
 
+        /* Fine dot grid */
         .page::before {
           content: '';
           position: fixed;
           inset: 0;
+          background-image: radial-gradient(circle, rgba(91,43,255,0.28) 1px, transparent 1px);
+          background-size: 36px 36px;
+          pointer-events: none;
+          z-index: 0;
+          mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+          -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+        }
+
+        /* Coarser line grid layered on top */
+        .page::after {
+          content: '';
+          position: fixed;
+          inset: 0;
           background-image:
-            linear-gradient(rgba(123,44,191,0.04) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(123,44,191,0.04) 1px, transparent 1px);
-          background-size: 48px 48px;
+            linear-gradient(rgba(91,43,255,0.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(91,43,255,0.06) 1px, transparent 1px);
+          background-size: 108px 108px;
           pointer-events: none;
           z-index: 0;
         }
 
+        /* ─── GLOW ORBS ───────────────────────────────────── */
         .glow-orb {
           position: fixed;
           border-radius: 50%;
@@ -191,45 +210,59 @@ export default function Home() {
         }
 
         .glow-orb-1 {
-          top: -300px;
-          right: -200px;
-          width: 700px;
-          height: 700px;
-          background: radial-gradient(circle, rgba(123,44,191,0.12) 0%, transparent 70%);
-          animation: orb-drift 12s ease-in-out infinite alternate;
+          top: -280px;
+          right: -180px;
+          width: 720px;
+          height: 720px;
+          background: radial-gradient(circle, rgba(91,43,255,0.18) 0%, transparent 68%);
+          animation: orb-drift 14s ease-in-out infinite alternate;
         }
 
         .glow-orb-2 {
-          bottom: -300px;
-          left: -200px;
-          width: 600px;
-          height: 600px;
-          background: radial-gradient(circle, rgba(90,24,154,0.1) 0%, transparent 70%);
-          animation: orb-drift 15s ease-in-out infinite alternate-reverse;
+          bottom: -280px;
+          left: -180px;
+          width: 640px;
+          height: 640px;
+          background: radial-gradient(circle, rgba(67,20,220,0.13) 0%, transparent 68%);
+          animation: orb-drift 18s ease-in-out infinite alternate-reverse;
+        }
+
+        /* Subtle centre bloom */
+        .glow-orb-3 {
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 500px;
+          height: 500px;
+          background: radial-gradient(circle, rgba(91,43,255,0.07) 0%, transparent 70%);
+          pointer-events: none;
+          z-index: 0;
         }
 
         @keyframes orb-drift {
           from { transform: translate(0, 0); }
-          to { transform: translate(40px, 30px); }
+          to   { transform: translate(44px, 34px); }
         }
 
+        /* ─── LAYOUT ──────────────────────────────────────── */
         .container {
           position: relative;
           z-index: 1;
           width: 100%;
-          max-width: 720px;
+          max-width: 740px;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 48px;
+          gap: 52px;
         }
 
+        /* ─── HEADER ──────────────────────────────────────── */
         .header {
           text-align: center;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 16px;
+          gap: 18px;
         }
 
         .logo-tag {
@@ -237,37 +270,53 @@ export default function Home() {
           letter-spacing: 6px;
           color: var(--purple-light);
           text-transform: uppercase;
-          padding: 6px 16px;
+          padding: 6px 18px;
           border: 1px solid var(--border);
-          animation: pulse-border 3s ease-in-out infinite;
+          position: relative;
+          animation: pulse-border 3.5s ease-in-out infinite;
         }
 
+        /* corner ticks on logo tag */
+        .logo-tag::before,
+        .logo-tag::after {
+          content: '';
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          border-color: var(--purple-light);
+          border-style: solid;
+          opacity: 0.6;
+        }
+        .logo-tag::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+        .logo-tag::after  { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
         @keyframes pulse-border {
-          0%, 100% { border-color: rgba(123,44,191,0.2); }
-          50% { border-color: rgba(123,44,191,0.6); }
+          0%, 100% { border-color: rgba(91,43,255,0.22); }
+          50%       { border-color: rgba(91,43,255,0.65); }
         }
 
         .title {
           font-family: 'Syne', sans-serif;
-          font-size: clamp(48px, 8vw, 80px);
+          font-size: clamp(52px, 9vw, 88px);
           font-weight: 800;
-          line-height: 0.9;
-          letter-spacing: -2px;
-          background: linear-gradient(135deg, #fff 0%, #C77DFF 50%, #7B2CBF 100%);
+          line-height: 0.88;
+          letter-spacing: -3px;
+          background: linear-gradient(135deg, #fff 0%, var(--accent-hi) 45%, var(--purple) 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
         }
 
         .subtitle {
-          font-size: 13px;
-          letter-spacing: 2px;
+          font-size: 12px;
+          letter-spacing: 2.5px;
           color: var(--muted);
           text-transform: uppercase;
-          max-width: 400px;
-          line-height: 1.8;
+          max-width: 380px;
+          line-height: 2;
         }
 
+        /* ─── AUDIT CARD ──────────────────────────────────── */
         .audit-card {
           width: 100%;
           background: var(--surface);
@@ -275,18 +324,46 @@ export default function Home() {
           padding: 40px;
           position: relative;
           transition: border-color 0.3s;
+
+          /* grid texture inside the card */
+          background-image:
+            linear-gradient(var(--surface) 0%, var(--surface) 100%),
+            linear-gradient(rgba(91,43,255,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(91,43,255,0.05) 1px, transparent 1px);
+          background-size: 100% 100%, 36px 36px, 36px 36px;
         }
 
+        /* top accent line */
         .audit-card::before {
           content: '';
           position: absolute;
           top: 0; left: 0; right: 0;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, var(--purple), transparent);
+          height: 2px;
+          background: linear-gradient(90deg, transparent, var(--purple), var(--purple-light), transparent);
+        }
+
+        /* corner brackets */
+        .audit-card::after {
+          content: '';
+          position: absolute;
+          bottom: -1px; right: -1px;
+          width: 20px; height: 20px;
+          border-right: 2px solid var(--purple);
+          border-bottom: 2px solid var(--purple);
+          opacity: 0.5;
+        }
+
+        .card-corner-tl {
+          position: absolute;
+          top: -1px; left: -1px;
+          width: 20px; height: 20px;
+          border-left: 2px solid var(--purple);
+          border-top: 2px solid var(--purple);
+          opacity: 0.5;
         }
 
         .audit-card:focus-within {
-          border-color: rgba(123,44,191,0.5);
+          border-color: rgba(91,43,255,0.5);
         }
 
         .card-label {
@@ -295,6 +372,16 @@ export default function Home() {
           color: var(--purple-light);
           text-transform: uppercase;
           margin-bottom: 12px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .card-label::after {
+          content: '';
+          flex: 1;
+          height: 1px;
+          background: linear-gradient(90deg, var(--border), transparent);
         }
 
         .name-input {
@@ -307,18 +394,13 @@ export default function Home() {
           font-family: 'Space Mono', monospace;
           font-size: 14px;
           padding: 8px 0;
-          margin-bottom: 28px;
+          margin-bottom: 32px;
           caret-color: var(--purple-light);
           transition: border-color 0.3s;
         }
 
-        .name-input:focus {
-          border-bottom-color: var(--purple-light);
-        }
-
-        .name-input::placeholder {
-          color: rgba(255,255,255,0.18);
-        }
+        .name-input:focus { border-bottom-color: var(--purple-light); }
+        .name-input::placeholder { color: rgba(255,255,255,0.16); }
 
         .prompt-input {
           width: 100%;
@@ -334,9 +416,7 @@ export default function Home() {
           caret-color: var(--purple-light);
         }
 
-        .prompt-input::placeholder {
-          color: rgba(255,255,255,0.18);
-        }
+        .prompt-input::placeholder { color: rgba(255,255,255,0.16); }
 
         .char-count {
           text-align: right;
@@ -351,17 +431,31 @@ export default function Home() {
           height: 1px;
           background: var(--border);
           margin: 24px 0;
+          position: relative;
         }
 
+        .divider::after {
+          content: '◆';
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          font-size: 8px;
+          color: var(--purple);
+          background: var(--surface);
+          padding: 0 8px;
+        }
+
+        /* ─── BUTTON ──────────────────────────────────────── */
         .audit-btn {
           width: 100%;
-          padding: 18px;
+          padding: 20px;
           background: var(--purple);
           border: none;
           color: white;
           font-family: 'Space Mono', monospace;
           font-size: 12px;
-          letter-spacing: 4px;
+          letter-spacing: 5px;
           text-transform: uppercase;
           cursor: pointer;
           position: relative;
@@ -369,43 +463,53 @@ export default function Home() {
           transition: all 0.3s;
         }
 
-        .audit-btn::after {
+        .audit-btn::before {
           content: '';
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+          background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 55%);
           opacity: 0;
           transition: opacity 0.3s;
         }
 
-        .audit-btn:hover:not(:disabled)::after { opacity: 1; }
+        /* scan line animation on hover */
+        .audit-btn::after {
+          content: '';
+          position: absolute;
+          top: -100%;
+          left: 0;
+          right: 0;
+          height: 100%;
+          background: linear-gradient(transparent, rgba(255,255,255,0.06), transparent);
+          transition: top 0.5s;
+        }
+
+        .audit-btn:hover:not(:disabled)::before { opacity: 1; }
+        .audit-btn:hover:not(:disabled)::after  { top: 100%; }
 
         .audit-btn:hover:not(:disabled) {
-          background: #9D4EDD;
-          box-shadow: 0 0 30px rgba(123,44,191,0.5);
+          background: var(--purple-light);
+          box-shadow: 0 0 40px rgba(91,43,255,0.55), 0 0 80px rgba(91,43,255,0.2);
           transform: translateY(-1px);
         }
 
-        .audit-btn:disabled {
-          opacity: 0.5;
-          cursor: not-allowed;
-        }
+        .audit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .loading-bar {
           position: absolute;
-          bottom: 0;
-          left: 0;
+          bottom: 0; left: 0;
           height: 2px;
-          background: var(--purple-light);
+          background: var(--accent-hi);
           animation: loading-sweep 1.5s ease-in-out infinite;
         }
 
         @keyframes loading-sweep {
-          0% { left: 0; width: 0; }
-          50% { left: 0; width: 100%; }
+          0%   { left: 0;    width: 0; }
+          50%  { left: 0;    width: 100%; }
           100% { left: 100%; width: 0; }
         }
 
+        /* ─── STATE MESSAGES ──────────────────────────────── */
         .state-msg {
           padding: 20px 24px;
           border: 1px solid;
@@ -413,18 +517,19 @@ export default function Home() {
           line-height: 1.7;
           letter-spacing: 0.5px;
           position: relative;
+          width: 100%;
         }
 
         .state-msg.error {
-          border-color: rgba(239, 68, 68, 0.3);
+          border-color: rgba(239,68,68,0.3);
           color: #EF4444;
-          background: rgba(239, 68, 68, 0.05);
+          background: rgba(239,68,68,0.05);
         }
 
         .state-msg.ratelimit {
-          border-color: rgba(234, 179, 8, 0.3);
+          border-color: rgba(234,179,8,0.3);
           color: #EAB308;
-          background: rgba(234, 179, 8, 0.05);
+          background: rgba(234,179,8,0.05);
         }
 
         .state-prefix {
@@ -435,39 +540,69 @@ export default function Home() {
           display: block;
           margin-bottom: 8px;
         }
+
+        /* ─── MODAL ───────────────────────────────────────── */
         .modal-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(5, 5, 5, 0.92);
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        z-index: 100;
-        padding: 16px;
-        padding-top: 24px;
-        backdrop-filter: blur(8px);
-        animation: fade-in 0.3s ease;
-        overflow-y: auto;
+          position: fixed;
+          inset: 0;
+          background: rgba(4,3,15,0.92);
+          display: flex;
+          align-items: flex-start;
+          justify-content: center;
+          z-index: 100;
+          padding: 16px;
+          padding-top: 24px;
+          backdrop-filter: blur(10px);
+          animation: fade-in 0.3s ease;
+          overflow-y: auto;
+        }
+
+        @keyframes fade-in {
+          from { opacity: 0; }
+          to   { opacity: 1; }
         }
 
         .modal {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        max-width: 560px;
-        width: 100%;
-        position: relative;
-        animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        margin: auto;
+          background: var(--surface);
+          border: 1px solid var(--border);
+          max-width: 560px;
+          width: 100%;
+          position: relative;
+          animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          margin: auto;
+
+          /* subtle grid inside modal */
+          background-image:
+            linear-gradient(var(--surface) 0%, var(--surface) 100%),
+            linear-gradient(rgba(91,43,255,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(91,43,255,0.04) 1px, transparent 1px);
+          background-size: 100% 100%, 36px 36px, 36px 36px;
         }
 
-      
+        @keyframes slide-up {
+          from { opacity: 0; transform: translateY(24px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
         .modal::before {
           content: '';
           position: absolute;
           top: 0; left: 0; right: 0;
           height: 2px;
-          background: linear-gradient(90deg, transparent, var(--purple), transparent);
+          background: linear-gradient(90deg, transparent, var(--purple), var(--purple-light), transparent);
         }
+
+        /* corner brackets on modal */
+        .modal-corner-tr,
+        .modal-corner-bl {
+          position: absolute;
+          width: 16px; height: 16px;
+          border-color: var(--purple);
+          border-style: solid;
+          opacity: 0.5;
+        }
+        .modal-corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+        .modal-corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
 
         .modal-header {
           padding: 32px 36px 24px;
@@ -482,8 +617,7 @@ export default function Home() {
           border: 1px solid var(--border);
           color: var(--muted);
           cursor: pointer;
-          width: 32px;
-          height: 32px;
+          width: 32px; height: 32px;
           font-size: 16px;
           display: flex;
           align-items: center;
@@ -496,6 +630,7 @@ export default function Home() {
         .modal-close:hover {
           border-color: var(--purple);
           color: var(--text);
+          background: rgba(91,43,255,0.1);
         }
 
         .modal-body {
@@ -520,20 +655,45 @@ export default function Home() {
 
         .result-score {
           font-family: 'Syne', sans-serif;
-          font-size: 48px;
+          font-size: 52px;
           font-weight: 800;
-          color: #C77DFF;
-          text-shadow: 0 0 30px rgba(199,125,255,0.5);
+          color: var(--accent-hi);
+          text-shadow: 0 0 40px rgba(91,43,255,0.6), 0 0 80px rgba(91,43,255,0.2);
         }
+
+        .rank-badge {
+          margin-left: auto;
+          font-size: 11px;
+          letter-spacing: 3px;
+          padding: 6px 16px;
+          border: 1px solid var(--purple);
+          color: var(--purple-light);
+          text-transform: uppercase;
+          position: relative;
+          background: rgba(91,43,255,0.08);
+        }
+
+        .rank-badge::before,
+        .rank-badge::after {
+          content: '';
+          position: absolute;
+          width: 5px; height: 5px;
+          border-color: var(--purple-light);
+          border-style: solid;
+          opacity: 0.7;
+        }
+        .rank-badge::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+        .rank-badge::after  { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
 
         .critique-box {
           font-size: 13px;
-          line-height: 1.8;
+          line-height: 1.85;
           color: var(--muted);
           font-style: italic;
-          padding: 16px;
+          padding: 16px 20px;
           border-left: 2px solid var(--purple);
-          background: rgba(123,44,191,0.05);
+          background: rgba(91,43,255,0.06);
+          position: relative;
         }
 
         .modal-actions {
@@ -544,7 +704,7 @@ export default function Home() {
         }
 
         .btn-primary {
-          padding: 16px;
+          padding: 17px;
           background: var(--purple);
           border: none;
           color: white;
@@ -554,23 +714,32 @@ export default function Home() {
           text-transform: uppercase;
           cursor: pointer;
           transition: all 0.3s;
+          position: relative;
+          overflow: hidden;
         }
+
+        .btn-primary::after {
+          content: '';
+          position: absolute;
+          top: -100%; left: 0; right: 0; height: 100%;
+          background: linear-gradient(transparent, rgba(255,255,255,0.07), transparent);
+          transition: top 0.5s;
+        }
+
+        .btn-primary:hover:not(:disabled)::after { top: 100%; }
 
         .btn-primary:hover:not(:disabled) {
-          background: #9D4EDD;
-          box-shadow: 0 0 20px rgba(123,44,191,0.4);
+          background: var(--purple-light);
+          box-shadow: 0 0 30px rgba(91,43,255,0.5);
         }
 
-        .btn-primary:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
-        }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .btn-secondary {
-          padding: 14px;
+          padding: 15px;
           background: transparent;
-          border: 1px solid rgba(255,255,255,0.15);
-          color: rgba(255,255,255,0.6);
+          border: 1px solid rgba(255,255,255,0.13);
+          color: rgba(255,255,255,0.55);
           font-family: 'Space Mono', monospace;
           font-size: 11px;
           letter-spacing: 3px;
@@ -586,12 +755,13 @@ export default function Home() {
         .btn-secondary:hover {
           border-color: #1D9BF0;
           color: #1D9BF0;
+          background: rgba(29,155,240,0.06);
         }
 
         .btn-ghost {
-          padding: 14px;
+          padding: 15px;
           background: transparent;
-          border: 1px solid rgba(255,255,255,0.08);
+          border: 1px solid rgba(255,255,255,0.07);
           color: var(--muted);
           font-family: 'Space Mono', monospace;
           font-size: 11px;
@@ -603,21 +773,22 @@ export default function Home() {
 
         .btn-ghost:hover {
           border-color: var(--border);
-          color: rgba(255,255,255,0.6);
+          color: rgba(255,255,255,0.55);
         }
 
+        /* ─── FOOTER ──────────────────────────────────────── */
         .footer {
           text-align: center;
           font-size: 10px;
           letter-spacing: 2px;
-          color: rgba(255,255,255,0.15);
+          color: rgba(255,255,255,0.13);
           text-transform: uppercase;
         }
 
         .footer a {
           color: var(--purple-light);
           text-decoration: none;
-          opacity: 0.6;
+          opacity: 0.55;
           transition: opacity 0.2s;
         }
 
@@ -627,22 +798,42 @@ export default function Home() {
       <div className="page">
         <div className="glow-orb glow-orb-1" />
         <div className="glow-orb glow-orb-2" />
+        <div className="glow-orb glow-orb-3" />
 
         <div className="container">
           <header className="header">
-            <img
-              src="/logo.png"
-              alt="Blindspot Lab"
-              style={{ height: "40px", width: "auto", marginBottom: "8px" }}
-            />
-            <div className="logo-tag">◆ Blindspot Lab ◆</div>
-            <h1 className="title">VibeCheck</h1>
+            <a
+              href="https://arcapush.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: "inline-flex", alignItems: "center", gap: "10px", textDecoration: "none", marginBottom: "8px" }}
+            >
+              <img
+                src="https://arcapush.com/arcapush-logo.png"
+                alt="Arcapush"
+                style={{ height: "28px", width: "auto", objectFit: "contain" }}
+              />
+              <span style={{
+                fontFamily: "'Space Mono', monospace",
+                fontSize: "0.7rem",
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: "#ffffff",
+              }}>
+                Arcapush
+              </span>
+            </a>
+            <div className="logo-tag">◆ Arcapush.com ◆</div>
+            <h1 className="title">Promptrank</h1>
             <p className="subtitle">
-              Submit your builder statement. Get graded by the machine. No mercy.
+              Submit your prompt. Get graded by the machine. No mercy.
             </p>
           </header>
 
           <div className="audit-card">
+            <div className="card-corner-tl" />
+
             <div className="card-label">// Your name</div>
             <input
               className="name-input"
@@ -667,7 +858,11 @@ export default function Home() {
             <button
               className="audit-btn"
               onClick={handleAudit}
-              disabled={uiState === "loading" || prompt.trim().length < 10 || name.trim().length < 2}
+              disabled={
+                uiState === "loading" ||
+                prompt.trim().length < 10 ||
+                name.trim().length < 2
+              }
             >
               {uiState === "loading" ? (
                 <>
@@ -683,7 +878,9 @@ export default function Home() {
           {(uiState === "error" || uiState === "ratelimit") && (
             <div className={`state-msg ${uiState}`}>
               <span className="state-prefix">
-                {uiState === "ratelimit" ? "// 429 Access Denied" : "// 500 System Error"}
+                {uiState === "ratelimit"
+                  ? "// 429 Access Denied"
+                  : "// 500 System Error"}
               </span>
               {errorMsg}
             </div>
@@ -692,60 +889,96 @@ export default function Home() {
           <footer className="footer">
             <p>
               Built by{" "}
-              <a href="https://blindspotlab.xyz" target="_blank" rel="noopener noreferrer">
-                Blindspot Lab
+              <a
+                href="https://arcapush.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Arcapush.com
               </a>{" "}
               · Powered by Gemini
             </p>
           </footer>
         </div>
 
-        {/* Modal */}
+        {/* ─── MODAL ─── */}
         {showModal && auditData && (
           <div
             className="modal-overlay"
-            onClick={(e) => e.target === e.currentTarget && setShowModal(false)}
+            onClick={(e) =>
+              e.target === e.currentTarget && setShowModal(false)
+            }
           >
             <div className="modal">
+              <div className="modal-corner-tr" />
+              <div className="modal-corner-bl" />
+
               <div className="modal-header">
                 <div>
-                  <div style={{ fontSize: "9px", letterSpacing: "4px", color: "var(--purple-light)", textTransform: "uppercase", marginBottom: "8px" }}>
+                  <div
+                    style={{
+                      fontSize: "9px",
+                      letterSpacing: "4px",
+                      color: "var(--purple-light)",
+                      textTransform: "uppercase",
+                      marginBottom: "8px",
+                    }}
+                  >
                     ✓ Audit Complete
                   </div>
-                  <div style={{ fontFamily: "'Syne', sans-serif", fontSize: "20px", fontWeight: 700 }}>
-                    Your VibeCheck Result
+                  <div
+                    style={{
+                      fontFamily: "'Syne', sans-serif",
+                      fontSize: "20px",
+                      fontWeight: 700,
+                    }}
+                  >
+                    Your Promptrank Result
                   </div>
                 </div>
-                <button className="modal-close" onClick={() => setShowModal(false)}>✕</button>
+                <button
+                  className="modal-close"
+                  onClick={() => setShowModal(false)}
+                >
+                  ✕
+                </button>
               </div>
 
               <div className="modal-body">
-                <div style={{ display: "flex", alignItems: "baseline", gap: "16px" }}>
+                <div
+                  style={{ display: "flex", alignItems: "baseline", gap: "16px" }}
+                >
                   <span className="result-score">{auditData.score}</span>
-                  <span style={{ fontSize: "13px", color: "var(--muted)" }}>/100</span>
-                  <span style={{
-                    marginLeft: "auto",
-                    fontSize: "11px",
-                    letterSpacing: "3px",
-                    padding: "6px 14px",
-                    border: "1px solid var(--purple)",
-                    color: "var(--purple-light)",
-                    textTransform: "uppercase",
-                  }}>
-                    {auditData.rank}
+                  <span style={{ fontSize: "13px", color: "var(--muted)" }}>
+                    /100
                   </span>
+                  <span className="rank-badge">{auditData.rank}</span>
                 </div>
 
                 <div className="critique-box">"{auditData.critique}"</div>
 
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
+                >
                   <span className="result-label">Certified to</span>
                   <span className="result-value">{auditData.name}</span>
                 </div>
 
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
+                >
                   <span className="result-label">Audit ID</span>
-                  <span className="result-value">#{auditData.hash.toUpperCase()}</span>
+                  <span className="result-value">
+                    #{auditData.hash.toUpperCase()}
+                  </span>
                 </div>
               </div>
 
@@ -755,11 +988,18 @@ export default function Home() {
                   onClick={handleDownload}
                   disabled={isDownloading}
                 >
-                  {isDownloading ? "Generating Certificate..." : "↓ Download Certificate (1080×1080)"}
+                  {isDownloading
+                    ? "Generating Certificate..."
+                    : "↓ Download Certificate (1080×1080)"}
                 </button>
 
                 <button className="btn-secondary" onClick={shareToX}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                   </svg>
                   Share on X

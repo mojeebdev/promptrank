@@ -4,7 +4,7 @@ import { checkRateLimit, formatRemainingTime } from "../../../lib/rateLimiter";
 
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY!);
 
-const SYSTEM_INSTRUCTION = `You are the Blindspot Lab Auditor — a ruthless, precise AI evaluator of vibe coders and builders. Your job is to grade the user's submitted prompt, project idea, or builder statement with zero sentiment, pure signal.
+const SYSTEM_INSTRUCTION = `You are the Arcapush Auditor — a ruthless, precise AI evaluator of vibe coders and builders. Your job is to grade the user's submitted prompt, project idea, or builder statement with zero sentiment, pure signal.
 
 Grade strictly:
 - Senior (90–100): Visionary. Clear signal. Builder who ships. Systems thinker.
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     const remaining = formatRemainingTime(rateLimit.remainingSeconds ?? 0);
     return NextResponse.json(
       {
-        error: `Access Denied. Blindspot Lab's vault is locked for your IP. Return in ${remaining}.`,
+        error: `Access Denied. PromptRank's vault is locked for your IP. Return in ${remaining}.`,
         code: "RATE_LIMITED",
         resetAt: rateLimit.resetAt?.toISOString(),
       },

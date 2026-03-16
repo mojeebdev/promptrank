@@ -2,9 +2,9 @@ import { Redis } from "@upstash/redis";
 
 const kv = Redis.fromEnv();
 
-const WINDOW_HOURS = 3;
-const WINDOW_SECONDS = WINDOW_HOURS * 60 * 60;
-const KEY_PREFIX = "vibecheck:ratelimit:";
+const WINDOW_MINUTES = 10;
+const WINDOW_SECONDS = WINDOW_MINUTES * 60;
+const KEY_PREFIX = "promptrank:ratelimit:";
 
 export interface RateLimitResult {
   allowed: boolean;
