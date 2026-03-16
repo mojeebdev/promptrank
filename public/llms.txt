@@ -1,0 +1,29 @@
+# PromptRank by Arcapush
+
+> Rate the strength of your AI prompts. Get certified. Walk away ranked as Junior, Mid, or Senior.
+
+PromptRank is a free prompt auditing tool built by Arcapush — the directory where vibe-coded products get discovered. Submit any prompt, get a score out of 100, receive a detailed critique powered by Gemini, and earn a shareable 1080×1080 certificate showing your rank.
+
+## What it does
+
+- Accepts any AI prompt as input
+- Scores it from 0–100 based on clarity, specificity, context, and structure
+- Ranks the user as Junior, Mid, or Senior
+- Generates a downloadable certificate with the score, rank, critique, and a unique audit ID
+- Allows sharing results directly to X (Twitter)
+
+## Who it's for
+
+- Developers and founders who write prompts daily and want to improve
+- Vibe coders building AI-powered products
+- Anyone curious about how strong their prompting skills actually are
+
+## Powered by
+
+- Gemini (prompt evaluation engine)
+- Built and maintained by Arcapush.com
+
+## Links
+
+- App: https://promptrank.arcapush.com
+- Parent directory: https://arcapush.com
