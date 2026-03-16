@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     description: "Submit your prompt. Get graded by Gemini. Walk away with a certificate or a reality check.",
     url: "https://promptrank.arcapush.com",
     siteName: "PromptRank by Arcapush.com",
-    images: [{ url: "/og-arcapush.png", width: 1200, height: 630, alt: "PromptRank by Arcapush.com" }],
+    images: [{ url: "/og-promptrank.png", width: 1200, height: 630, alt: "PromptRank by Arcapush.com" }],
     type: "website",
   },
   twitter: {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     creator: "@mojeebeth",
     title: "PromptRank | Arcapush.com",
     description: "Submit your prompt. Get graded by Gemini. Senior, Mid, or Junior — the machine decides.",
-    images: ["/og-arcapush.png"],
+    images: ["/og-promptrank.png"],
   },
 };
 
