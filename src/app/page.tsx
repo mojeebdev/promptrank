@@ -898,6 +898,23 @@ export default function Home() {
               </a>{" "}
               · Powered by Gemini
             </p>
+            {/* PromptRank's Arcapush listing. The badge is an SVG drawn by arcapush.com (dark version); the image
+                loads with no referrer, and the link keeps its referrer so Arcapush can count the visits. */}
+            <a
+              href="https://arcapush.com/startup/developer-tools/promptrank"
+              target="_blank"
+              rel="noopener"
+              style={{ display: "inline-block", marginTop: "12px", lineHeight: 0, opacity: 1 }}
+            >
+              <img
+                src="https://arcapush.com/badge/product/promptrank?theme=dark"
+                alt="PromptRank on Arcapush"
+                height={28}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                style={{ display: "block", height: "28px", width: "auto" }}
+              />
+            </a>
           </footer>
         </div>
 
